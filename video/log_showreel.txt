@@ -1,0 +1,14 @@
+showreel 0 / 1695
+showreel 150 / 1695
+showreel 300 / 1695
+showreel 450 / 1695
+showreel 600 / 1695
+showreel 750 / 1695
+showreel 900 / 1695
+showreel 1050 / 1695
+showreel 1200 / 1695
+showreel 1350 / 1695
+showreel 1500 / 1695
+showreel 1650 / 1695
+audio showreel 56.5
+done C:\Users\mosto\Desktop\ROEVER\video\ROEVER_showreel.mp4

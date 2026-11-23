@@ -1,0 +1,9 @@
+{
+ "1 pod S irigasi 1,2 m/s": 0.42,
+ "7 pod S seri saluran 1,2 m/s": 2.33,
+ "6 pod L paralel sungai 2,0 m/s": 40.72,
+ "1 km saluran 250 pod S": 83.38,
+ "per_km_kW": 3.47,
+ "pod_S_1.2": 17.4,
+ "pod_L_2.0": 282.7
+}

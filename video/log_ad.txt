@@ -1,0 +1,6 @@
+ad 0 / 561
+ad 150 / 561
+ad 300 / 561
+ad 450 / 561
+audio ad 18.7
+done C:\Users\mosto\Desktop\ROEVER\video\ROEVER_ad.mp4

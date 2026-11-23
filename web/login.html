@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk — ROEVER</title>
+<meta name="theme-color" content="#030810">
+<link rel="icon" href="assets/img/logo.svg">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  .wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+  .side{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:48px}
+  .side img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;mask-image:linear-gradient(90deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  .side .quote{position:relative;max-width:520px}
+  .side h1{font:600 clamp(36px,4vw,58px)/1 var(--f-display);margin:16px 0}
+  .side p{color:var(--ink-2);line-height:1.6}
+  .brand{position:absolute;top:32px;left:48px;display:flex;gap:10px;align-items:center;font:700 18px var(--f-display);letter-spacing:.12em;text-decoration:none;z-index:2}
+  .brand img{width:30px}
+  .tele{display:flex;gap:18px;margin-top:22px;font:500 12px var(--f-mono);color:var(--ink-2)}
+  .tele b{color:var(--water);font-weight:600}
+  .formside{display:grid;place-items:center;padding:32px 20px}
+  .box{width:min(440px,100%);padding:34px;border-radius:28px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(var(--bg-rgb),.6);border:1px solid var(--line);margin:22px 0 26px;position:relative}
+  .tabs button{position:relative;z-index:1;background:none;border:0;color:var(--ink-2);font:600 14px var(--f-body);padding:10px;cursor:pointer;border-radius:999px;transition:color .3s}
+  .tabs button.on{color:var(--on-accent)}
+  .tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--grad);transition:transform .45s var(--ease)}
+  .tabs.reg .pill{transform:translateX(100%)}
+  form{display:flex;flex-direction:column;gap:14px}
+  label{font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:7px}
+  .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-2)}
+  .row input{width:auto;margin-right:6px;accent-color:var(--water)}
+  .pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px}
+  .meter{height:4px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+  .err{min-height:20px;font-size:13px;color:var(--bad)}
+  .btn.full{width:100%;justify-content:center;margin-top:4px}
+  .demo{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+  .demo p{font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--f-mono)}
+  .demo div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .demo button{background:rgba(var(--bg-rgb),.5);border:1px solid var(--line-2);border-radius:12px;color:var(--ink);padding:10px 6px;cursor:pointer;font:600 13px var(--f-body);transition:border-color .2s,transform .2s}
+  .demo button:hover{border-color:var(--water);transform:translateY(-2px)}
+  .demo button small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}
+  .note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .hide{display:none!important}
+  .charging{position:fixed;inset:0;display:grid;place-items:center;background:rgba(var(--bg-rgb),.7);backdrop-filter:blur(6px);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+  .charging.on{opacity:1}
+  .charging span{font:600 14px var(--f-mono);letter-spacing:.2em;color:var(--water)}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr}.side{min-height:38vh;padding:90px 24px 24px}.brand{left:24px}.side img.bg{mask-image:linear-gradient(0deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%)}}
+  .demo3d{display:block;width:46px;height:46px;margin:0 auto 4px;object-fit:contain;filter:drop-shadow(0 6px 8px var(--shadow));transition:transform .3s var(--ease)}
+  .demo button:hover .demo3d{transform:translateY(-3px) rotate(-6deg) scale(1.08)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="side">
+    <img class="bg" src="assets/img/v2/v2_river_wide_close.webp" alt="">
+    <button class="theme-btn" data-theme-toggle title="Mode terang/gelap" style="position:fixed;top:26px;right:26px;z-index:20"></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">ROEVER</a>
+    <div class="quote">
+      <span class="chip"><i></i>Jaringan ROEVER · Online</span>
+      <h1>Setiap modul,<br><span class="grad-text">satu layar.</span></h1>
+      <p>Pantau daya, kesehatan turbin, dan peringatan Edge AI dari semua modul ROEVER di desa Anda, bahkan saat lokasi pembangkit tanpa sinyal seluler.</p>
+      <div class="tele"><span>MODUL <b id="t1">3/3</b></span><span>DAYA <b id="t2">—</b></span><span>LORA <b>98,2%</b></span></div>
+    </div>
+  </section>
+  <section class="formside">
+    <div class="box glass electric charged">
+      <span class="chip"><i></i>Akses Dasbor</span>
+      <div class="tabs" id="tabs"><span class="pill"></span><button class="on" data-t="login">Masuk</button><button data-t="reg">Daftar</button></div>
+
+      <form id="fLogin" autocomplete="on">
+        <label>Email<input type="email" id="le" required autocomplete="username" placeholder="nama@desa.id"></label>
+        <label>Password<span class="pw"><input type="password" id="lp" required autocomplete="current-password" placeholder="••••••••"><button type="button" data-eye="lp">lihat</button></span></label>
+        <div class="row"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="lr">Ingat saya 7 hari</label></div>
+        <div class="err" id="lerr" role="alert"></div>
+        <button class="btn full" type="submit">Masuk ⚡</button>
+      </form>
+
+      <form id="fReg" class="hide" autocomplete="on">
+        <label>Nama lengkap<input id="rn" required placeholder="Nama Anda"></label>
+        <label>Email<input type="email" id="re" required autocomplete="username" placeholder="nama@desa.id"></label>
+        <label>Password<span class="pw"><input type="password" id="rp" required autocomplete="new-password" placeholder="min. 8 karakter, huruf + angka"><button type="button" data-eye="rp">lihat</button></span></label>
+        <div class="meter"><i id="pm"></i></div>
+        <label>Peran<select id="rr"><option value="warga">Warga — tampilan sederhana</option><option value="operator">Operator — kendali & perawatan</option></select></label>
+        <div class="err" id="rerr" role="alert"></div>
+        <button class="btn full" type="submit">Buat Akun</button>
+      </form>
+
+      <div class="demo">
+        <p>Akun demo · sekali klik</p>
+        <div>
+          <button data-demo="0"><img class="demo3d" src="assets/img/icons/shield.webp" alt="">Admin<small>semua akses</small></button>
+          <button data-demo="1"><img class="demo3d" src="assets/img/icons/gear.webp" alt="">Operator<small>kendali</small></button>
+          <button data-demo="2"><img class="demo3d" src="assets/img/icons/house.webp" alt="">Warga<small>sederhana</small></button>
+        </div>
+        <div class="note">Akun dikelola Firebase Authentication <span id="amode" class="mono"></span>. Akun demo dibuat otomatis saat pertama dipakai. Data pembangkit pada dasbor adalah simulasi digital twin yang dikalibrasi ke hasil uji paper.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="charging" id="charging"><span>⚡ MENGHUBUNGKAN KE GATEWAY…</span></div>
+<script src="js/zap.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sim.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  FX.water({ intensity: .8 }); FX.ambient();
+  await Auth.seed(); $("amode") && ($("amode").textContent = "(" + Auth.mode() + ")");
+  if (Auth.session()) location.replace("app.html");
+  const tabs = $("tabs");
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    tabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    tabs.classList.toggle("reg", b.dataset.t === "reg");
+    $("fLogin").classList.toggle("hide", b.dataset.t !== "login"); $("fReg").classList.toggle("hide", b.dataset.t === "login");
+  });
+  document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "lihat" : "sembunyi"; });
+  $("rp").addEventListener("input", e => { const v = e.target.value; let s = 0;
+    if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/[^\w]/.test(v)) s++;
+    $("pm").style.width = s * 25 + "%"; $("pm").style.background = ["#F43F5E", "#FB923C", "#FACC15", "#34D399", "#22D3EE"][s]; });
+  async function go(fn, errEl, btn) {
+    errEl.textContent = ""; btn.disabled = true;
+    try { await fn(); $("charging").classList.add("on");
+      const r = btn.getBoundingClientRect(); for (let i = 0; i < 6; i++) setTimeout(() => FX.bolt([r.left + r.width / 2, r.top], [Math.random() * innerWidth, 0], { branches: 2 }), i * 90);
+      setTimeout(() => location.href = "app.html", 750);
+    } catch (e) { errEl.textContent = e.message; btn.disabled = false; btn.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 260 }); }
+  }
+  $("fLogin").onsubmit = e => { e.preventDefault(); go(() => Auth.login($("le").value, $("lp").value, $("lr").checked), $("lerr"), e.submitter || e.target.querySelector("button[type=submit]")); };
+  $("fReg").onsubmit = e => { e.preventDefault(); go(() => Auth.register({ name: $("rn").value, email: $("re").value, pass: $("rp").value, role: $("rr").value }), $("rerr"), e.target.querySelector("button[type=submit]")); };
+  document.querySelectorAll("[data-demo]").forEach(b => b.onclick = () => { const d = Auth.DEMO[b.dataset.demo]; $("le").value = d.email; $("lp").value = d.pass; $("fLogin").requestSubmit(); });
+  let p = 0; setInterval(() => { p = 3 * SIM.pEl(8 + Math.random() * .4 - .2, 5) * .93; $("t2").textContent = Math.round(p) + " W"; }, 1000);
+})();
+</script>
+</body>
+</html>

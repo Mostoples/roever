@@ -1,0 +1,4 @@
+app_lora 100
+app_maint 60
+app_plan 60
+app_warga 50

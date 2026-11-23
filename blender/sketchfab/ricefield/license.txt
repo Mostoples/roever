@@ -1,0 +1,11 @@
+Model Information:
+* title:	Rice Field
+* source:	https://sketchfab.com/3d-models/rice-field-7a077bd3c27c41f0a831c6a11b005c8b
+* author:	jessica.novita (https://sketchfab.com/jessica.novita)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Rice Field" (https://sketchfab.com/3d-models/rice-field-7a077bd3c27c41f0a831c6a11b005c8b) by jessica.novita (https://sketchfab.com/jessica.novita) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

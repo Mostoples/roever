@@ -1,0 +1,41 @@
+
+# --- standar repo Mersif (rekap I2ASPO) ---
+# Kredensial & data pribadi
+.env*
+**/secrets/
+**/*service-account*.json
+surat/
+dispen_web/
+# Cache & dependensi
+**/node_modules/
+.firebase/
+**/__pycache__/
+*.pyc
+*.log
+*.blend1
+~$*
+# Frame & render mentah (bisa dibangun ulang, ukuran GB)
+**/frames*/
+**/_frames/
+**/render/
+**/renders/
+**/seq/
+**/_build/
+**/_qa/
+# File >20MB (video final/.blend; simpan di Drive atau hosting)
+/video/ROEVER_konsep_v2.mp4
+/video/ROEVER_konsep_v2_en.mp4
+/video/ROEVER_profile.mp4
+/video/ROEVER_profile_en.mp4
+/video/ROEVER_showreel.mp4
+/video/ROEVER_usecase.mp4
+/video/ROEVER_showreel_en.mp4
+/video/ROEVER_usecase_en.mp4
+/23748523.mp4
+/blender/sketchfab/drum/textures/oil_barell_normal.png
+# Paper lomba (jangan dipublikasikan; simpan lokal)
+Roever_Full Paper*.pdf
+paper/*.pdf
+paper/*.docx
+paper/paper_struct.json
+paper/orig_*.png

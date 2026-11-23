@@ -1,0 +1,46 @@
+<!-- ROEVER v2 — disisipkan ke index.html oleh tools/insert_v2.py -->
+<section id="v2" class="sec v2">
+  <div class="head reveal"><span class="chip"><i></i>Konsep v2 · Modular Hydro Battery</span>
+    <h2>Pembangkit air<br><span class="grad-text">seperti baterai.</span></h2>
+    <p>Modul generator hidrokinetik yang bisa dicolok, dicabut, dan disusun seri atau paralel seperti lego. Setiap modul adalah satu "sel energi", dan hub pusat mengumpulkan listrik dari semuanya.</p></div>
+  <div class="v2-duo">
+    <figure class="glass electric reveal"><img src="assets/img/v2/v2_pod.webp" alt="Pod ROEVER submersible berbentuk baterai dengan duct, rotor ulir, pelampung, dan tutup generator ber-LED" loading="lazy">
+      <figcaption><b>Pod submersible</b><span>Duct berisi rotor ulir, generator kedap air di "tutup baterai" dengan cincin LED, dan pelampung di kedua sisi. Ditenggelamkan di arus sungai.</span></figcaption></figure>
+    <figure class="glass electric reveal"><img src="assets/img/v2/v2_attached.webp" alt="Modul ROEVER attached: turbin Archimedes dalam setengah drum yang dijepit rangka di atas saluran" loading="lazy">
+      <figcaption><b>Modul attached</b><span>Turbin Archimedes di dalam setengah drum, digantung pada rangka yang dijepit ke tepi saluran. Generator di atas air, digerakkan sabuk.</span></figcaption></figure>
+    <figure class="glass electric reveal"><img src="assets/img/v2/v2_twinprop.webp" alt="Modul ROEVER twin-prop: dua baling-baling biru dalam bingkai baja dengan generator di atas dek" loading="lazy">
+      <figcaption><b>Modul twin-prop</b><span>Dua baling-baling aksial berdampingan di dalam bingkai yang dijepit ke dinding saluran. Sabuk menggerakkan satu generator "baterai" di atas dek.</span></figcaption></figure>
+    <figure class="glass electric reveal"><img src="assets/img/v2/v2_hub.webp" alt="Hub pusat ROEVER berisi rak baterai, inverter, panel surya, dan antena LoRa" loading="lazy">
+      <figcaption><b>Hub pusat · command center</b><span>Mengumpulkan listrik semua modul ke rak baterai dan inverter 220 V, lalu memantau setiap modul lewat AIoT + LoRa.</span></figcaption></figure>
+  </div>
+  <figure class="v2-wide reveal"><img src="assets/img/v2/v2_lego.webp" alt="Rail berpaku seperti lego dengan tiga pod terpasang dan satu pod hendak dicolok, terhubung ke hub" loading="lazy">
+    <figcaption>Rail ber-stud seperti lego: klik modul, colok, langsung menyala. Bisa dicabut tanpa mematikan modul lain.</figcaption></figure>
+  <div class="v2-scenes">
+    <figure class="reveal"><img src="assets/img/v2/v2_river_wide_close.webp" alt="Enam pod ROEVER tergantung pada kabel bentang di sungai lebar" loading="lazy"><figcaption><b>Sungai lebar · paralel</b>6 pod berjajar melintang sungai pada kabel bentang, dengan kabel daya ke hub di tepi.</figcaption></figure>
+    <figure class="reveal"><img src="assets/img/v2/v2_canal_series.webp" alt="Pod ROEVER tersusun memanjang di saluran irigasi beton di tengah sawah" loading="lazy"><figcaption><b>Saluran irigasi · seri</b>Satu pod setiap 4 m di sepanjang saluran, kabel berantai menuju hub di ujung saluran.</figcaption></figure>
+  </div>
+  <div class="sim glass reveal v2-sim">
+    <div class="controls">
+      <label>Ukuran pod <b class="mono" id="v2sV">S · Ø 0,32 m</b>
+        <span class="seg" id="v2size"><button data-d=".32" class="on">S · irigasi</button><button data-d=".6">L · sungai</button></span></label>
+      <label>Kecepatan arus <b class="mono" id="v2vV">1,2 m/s</b><input type="range" id="v2v" min=".5" max="3" step=".1" value="1.2"></label>
+      <label>Jumlah modul <b class="mono" id="v2nV">7</b><input type="range" id="v2n" min="1" max="40" step="1" value="7"></label>
+      <label>Susunan <b class="mono" id="v2mV">seri</b>
+        <span class="seg" id="v2mode"><button data-m="seri" class="on">Seri</button><button data-m="paralel">Paralel</button></span></label>
+    </div>
+    <div class="out">
+      <div class="pods" id="v2pods"></div>
+      <div class="kpis">
+        <div><span>Daya per pod</span><b class="mono" id="v2p1">—</b></div>
+        <div><span>Daya total</span><b class="mono" id="v2pt">—</b></div>
+        <div><span>Energi / hari</span><b class="mono" id="v2e">—</b></div>
+        <div><span>Rumah (2 kWh/hari)</span><b class="mono" id="v2h">—</b></div>
+        <div><span>Tegangan bus*</span><b class="mono" id="v2vb">—</b></div>
+        <div><span>Arus bus*</span><b class="mono" id="v2ib">—</b></div>
+      </div>
+      <p class="src">Skenario rumus hidrokinetik P = ½·ρ·A·v³·Cp·η, dengan Cp·η 0,25 dan faktor susunan seri 0,8. Angka ini belum diuji. *Ilustrasi: tiap pod 24 V DC; seri menjumlahkan tegangan, paralel menjumlahkan arus.</p>
+    </div>
+  </div>
+  <figure class="v2-map reveal"><img src="assets/img/v2/v2_potential_map.webp" alt="Peta ilustrasi jaringan sungai dan saluran dengan titik-titik modul ROEVER" loading="lazy">
+    <figcaption><b>Bila setiap titik aliran terpasang.</b> 1 km saluran irigasi dengan 250 pod S ≈ 3,5 kW atau ±83 kWh/hari (skenario).</figcaption></figure>
+</section>

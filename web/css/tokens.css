@@ -1,0 +1,92 @@
+/* ROEVER design tokens — dipakai web, figur, poster, deck, video (satu sumber kebenaran) */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+:root{
+  --abyss:#030810; --deep:#06111F; --panel:rgba(12,28,48,.55); --panel-solid:#0B1B2E;
+  --line:rgba(120,200,255,.14); --line-2:rgba(120,200,255,.28);
+  --ink:#EAF6FF; --ink-2:#A9C3D9; --muted:#6C88A3;
+  --water:#22D3EE; --water-2:#0EA5E9; --water-deep:#0B5C84;
+  --volt:#FACC15; --volt-2:#FDE68A;
+  --ok:#34D399; --warn:#FB923C; --bad:#F43F5E;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --glow-water:0 0 24px rgba(34,211,238,.45),0 0 2px rgba(34,211,238,.9);
+  --glow-volt:0 0 24px rgba(250,204,21,.45),0 0 2px rgba(250,204,21,.9);
+  --grad:linear-gradient(120deg,#22D3EE 0%,#0EA5E9 45%,#FACC15 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --f-display:"Clash Display","Satoshi",system-ui,sans-serif;
+  --f-body:"Satoshi","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --bg-rgb:3,8,16; --panel-rgb:11,27,46; --on-accent:#030810; --shadow:rgba(3,8,16,.6);
+  --stage:radial-gradient(circle at 50% 40%,#12304b,#06111f);
+}
+/* ---------- LIGHT MODE ---------- */
+:root[data-theme="light"]{
+  --abyss:#EEF5FB; --deep:#E2EEF7; --panel:rgba(255,255,255,.72); --panel-solid:#FFFFFF;
+  --line:rgba(14,70,110,.13); --line-2:rgba(14,90,140,.26);
+  --ink:#0B1B2B; --ink-2:#3C5269; --muted:#6B7F95;
+  --water:#0891B2; --water-2:#0284C7; --water-deep:#0B5C84; --volt:#CA8A04; --volt-2:#EAB308;
+  --ok:#059669; --warn:#EA580C; --bad:#E11D48;
+  --glow-water:0 0 18px rgba(8,145,178,.22),0 0 1px rgba(8,145,178,.6);
+  --glow-volt:0 0 16px rgba(202,138,4,.25),0 0 1px rgba(202,138,4,.7);
+  --grad:linear-gradient(120deg,#0891B2 0%,#0284C7 45%,#EAB308 100%);
+  --bg-rgb:238,245,251; --panel-rgb:255,255,255; --shadow:rgba(14,60,100,.16);
+  --stage:radial-gradient(circle at 50% 40%,#ffffff,#dcebf6);
+}
+:root[data-theme="light"] .glass{box-shadow:0 10px 30px rgba(14,60,100,.08)}
+:root[data-theme="light"] .twin canvas{mix-blend-mode:normal!important}
+/* tombol tema */
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:rgba(var(--panel-rgb),.6);cursor:pointer;display:grid;place-items:center;
+  color:var(--ink);transition:transform .4s var(--ease),border-color .2s;flex:none}
+.theme-btn:hover{transform:rotate(25deg);border-color:var(--water)}
+.theme-btn::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 3px rgba(var(--bg-rgb),1),0 0 14px var(--volt)}
+.theme-btn[data-mode="dark"]::before{background:transparent;box-shadow:inset -5px -3px 0 0 var(--ink);transform:rotate(-20deg)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);transition:background-color .4s;color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--water);color:var(--on-accent)}
+
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--f-mono)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font:600 11px/1 var(--f-mono);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--water);border:1px solid var(--line-2);background:rgba(34,211,238,.06)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--water);box-shadow:var(--glow-water);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* tombol: arus listrik mengalir di border (conic gradient berputar) */
+.btn{--a:0deg;position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;
+  font:700 15px var(--f-body);color:var(--on-accent);background:var(--grad);text-decoration:none;isolation:isolate;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);box-shadow:0 10px 30px rgba(34,211,238,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(34,211,238,.4),var(--glow-volt)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;
+  background:conic-gradient(from var(--a),transparent 0 60%,var(--water) 75%,var(--volt) 85%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 3s linear infinite}
+.btn.ghost::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--line-2);z-index:-2}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+
+/* border "bermuatan listrik" — filter SVG #electric dipasang oleh fx.js */
+.electric{position:relative}
+.electric::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:1.5px solid var(--water);
+  filter:url(#electric);opacity:0;transition:opacity .3s;pointer-events:none;box-shadow:var(--glow-water)}
+.electric:hover::after,.electric.charged::after{opacity:1}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+#fx-water{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+#fx-bolt{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;
+  background:radial-gradient(circle,rgba(34,211,238,.10),transparent 60%);transform:translate(-50%,-50%)}
+
+input,select{font:500 15px var(--f-body);color:var(--ink);background:rgba(var(--bg-rgb),.6);border:1px solid var(--line-2);
+  border-radius:var(--r-sm);padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus{border-color:var(--water);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+input[type=range]{padding:0;height:6px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,var(--water) var(--p,50%),rgba(120,200,255,.15) var(--p,50%));border:0;border-radius:99px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);box-shadow:var(--glow-water);cursor:grab}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

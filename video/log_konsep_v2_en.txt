@@ -1,0 +1,18 @@
+konsep_v2_en 0 / 2334
+konsep_v2_en 150 / 2334
+konsep_v2_en 300 / 2334
+konsep_v2_en 450 / 2334
+konsep_v2_en 600 / 2334
+konsep_v2_en 750 / 2334
+konsep_v2_en 900 / 2334
+konsep_v2_en 1050 / 2334
+konsep_v2_en 1200 / 2334
+konsep_v2_en 1350 / 2334
+konsep_v2_en 1500 / 2334
+konsep_v2_en 1650 / 2334
+konsep_v2_en 1800 / 2334
+konsep_v2_en 1950 / 2334
+konsep_v2_en 2100 / 2334
+konsep_v2_en 2250 / 2334
+audio konsep_v2_en 77.8
+done C:\Users\mosto\Desktop\ROEVER\video\ROEVER_konsep_v2_en.mp4

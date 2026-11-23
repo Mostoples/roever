@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>ROEVER diagrams</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=clash-display@600&display=swap">
+<style>
+:root{--ink:#0B1B2B;--ink2:#3C5269;--mut:#7A8CA0;--water:#0EA5E9;--water2:#22D3EE;--deep:#0B5C84;--volt:#EAB308;--ok:#10B981;--warn:#F97316;--bad:#E11D48;--bg:#F5F9FC;--line:#C9D6E2}
+*{box-sizing:border-box}body{margin:0;background:#dde5ec;font-family:Satoshi,"Segoe UI",sans-serif;color:var(--ink)}
+.fig{background:#fff;margin:30px;position:relative;overflow:hidden}
+h2{font:600 26px "Clash Display",Satoshi,sans-serif;margin:0 0 4px}
+.cap{font-size:14px;color:var(--ink2)}
+.tagx{position:absolute;top:18px;right:22px;font:700 12px Satoshi;color:var(--water);letter-spacing:.06em}
+.box{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px}
+.lbl{font-weight:700;font-size:15px}.sm{font-size:12.5px;color:var(--ink2);line-height:1.45}
+svg text{font-family:Satoshi,"Segoe UI",sans-serif}
+</style></head><body>
+
+<div class="fig" id="d2" style="width:1700px;height:560px;padding:28px 34px">
+  <h2>ROEVER AIoT system architecture (4 layers)</h2><div class="cap">Protection decisions are made at the processing layer, so they keep running without internet</div>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:16px;margin-top:26px">
+    <div class="lbl" style="align-self:center;color:var(--deep)">① Sensor layer<br><span class="sm">per module · 1 Hz</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px">
+      <div class="box"><b>Flow sensor</b><div class="sm">flow Q (L/s)</div></div><div class="box"><b>Pressure transducer</b><div class="sm">head H (m)</div></div>
+      <div class="box"><b>Hall effect sensor</b><div class="sm">shaft speed (rpm)</div></div><div class="box"><b>MPU6050</b><div class="sm">vibration (g)</div></div>
+      <div class="box"><b>DS18B20</b><div class="sm">generator temperature (°C)</div></div><div class="box"><b>PZEM-004T</b><div class="sm">V, I, P, f of AC output</div></div></div>
+    <div class="lbl" style="align-self:center;color:var(--deep)">② Processing layer<br><span class="sm">ESP32 · Edge AI</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:12px">
+      <div class="box" style="border-color:var(--water)"><b>Feature extraction</b><div class="sm">10 s window: mean, standard deviation, peak value</div></div>
+      <div class="box" style="border-color:var(--water);background:#E0F7FF"><b>Small neural network (TinyML, quantized)</b><div class="sm">Normal · mechanical overload · under-voltage · current surge — 12 ms inference</div></div>
+      <div class="box" style="border-color:var(--bad)"><b>Protection relay</b><div class="sm">cuts the load on severe faults</div></div>
+      <div class="box"><b>Flash buffer</b><div class="sm">store-and-forward when the link drops</div></div></div>
+    <div class="lbl" style="align-self:center;color:var(--deep)">③ Communication layer</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div class="box"><b>LoRa SX1276 · 920–923 MHz</b><div class="sm">module summary & status</div></div>
+      <div class="box"><b>ESP32 gateway</b><div class="sm">internet-connected at signal points</div></div>
+      <div class="box"><b>Test performance</b><div class="sm">PDR 98.2% up to 3 km · 1.4 s latency</div></div></div>
+    <div class="lbl" style="align-self:center;color:var(--deep)">④ Application layer</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px">
+      <div class="box"><b>Google Spreadsheet</b><div class="sm">trend logs & archive</div></div>
+      <div class="box" style="border-color:var(--volt)"><b>Web dashboard (Admin/Operator)</b><div class="sm">3D twin, Edge AI, LoRa, maintenance, CSV export</div></div>
+      <div class="box" style="border-color:var(--ok)"><b>Resident Mode</b><div class="sm">simple status: safe / being handled</div></div>
+      <div class="box"><b>Site planner</b><div class="sm">head-flow survey → module count, cost</div></div></div>
+  </div>
+  <div style="position:absolute;left:34px;right:34px;bottom:26px;display:flex;gap:24px" class="sm">
+    <span>⚡ Energy path: water → spiral casing & guide vanes → Francis runner → vertical shaft → PMG generator → load</span><span>⌁ Data path: sensors → ESP32 → LoRa → gateway → cloud</span></div>
+</div>
+
+</body></html>

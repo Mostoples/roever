@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Brosur ROEVER</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--abyss:#030810;--deep:#06111F;--ink:#0B1B2B;--ink2:#3C5269;--mut:#7A8CA0;--water:#0EA5E9;--water2:#22D3EE;--volt:#FACC15;--voltd:#CA8A04;--line:#D5E1EC;
+  --grad:linear-gradient(120deg,#22D3EE,#0EA5E9 45%,#FACC15)}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Satoshi,sans-serif;color:var(--ink)}
+.sheet{width:297mm;height:210mm;display:grid;grid-template-columns:repeat(3,99mm);page-break-after:always;overflow:hidden}
+.p{position:relative;padding:11mm 9mm;overflow:hidden}
+.dark{background:radial-gradient(120% 80% at 70% 20%,#0b3554 0%,#06111F 55%,#030810 100%);color:#EAF6FF}
+.light{background:#F6FAFD}
+h1,h2,h3{font-family:"Clash Display",Satoshi,sans-serif;font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:21pt;line-height:1.02}h3{font-size:12pt;margin:0 0 2mm}
+p,li{font-size:8.6pt;line-height:1.5;margin:0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-block;font:700 6.5pt "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--water);border:1px solid rgba(14,165,233,.4);border-radius:99px;padding:1.4mm 3mm;margin-bottom:3mm}
+.dark .chip{color:var(--water2);border-color:rgba(34,211,238,.4)}
+.mono{font-family:"JetBrains Mono",monospace}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
+.kpi div{border:1px solid var(--line);border-radius:4mm;padding:3mm;background:#fff}
+.kpi b{display:block;font:700 15pt "JetBrains Mono";color:var(--ink)}.kpi span{font-size:7.2pt;color:var(--ink2)}
+.dark .kpi div{background:rgba(255,255,255,.05);border-color:rgba(120,200,255,.2)}.dark .kpi b{color:#fff}.dark .kpi span{color:#A9C3D9}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:2.5mm;margin:0 0 3.2mm}
+.step i{font-style:normal;width:8mm;height:8mm;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:700 8pt "JetBrains Mono";color:#030810}
+.step b{font-size:9pt}
+img{display:block;max-width:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:3mm}
+ul{padding-left:4mm;margin:2mm 0}
+.foot{position:absolute;left:9mm;right:9mm;bottom:8mm;font-size:7pt;color:var(--mut)}
+</style></head><body>
+
+<!-- SISI LUAR: [lipatan dalam | belakang | sampul] -->
+<div class="sheet">
+  <div class="p light">
+    <span class="chip">Masalah</span>
+    <h2>Air melimpah,<br><span class="grad">desa masih gelap.</span></h2>
+    <div class="card" style="margin:4mm 0"><img src="../figures/out/c01_bauran_pembangkit.png"></div>
+    <p><b>85%</b> kapasitas pembangkit nasional (91,58 dari 108 GW) masih dari energi fosil. Potensi air yang sudah dimanfaatkan baru <b>±6,4%</b>.</p>
+    <div class="card" style="margin:4mm 0"><img src="../figures/out/c02_potensi_air.png"></div>
+    <p>PLTMH di desa masih dipantau manual: operator harus berkeliling, gangguan lambat diketahui, dan banyak lokasi tanpa sinyal seluler.</p>
+  </div>
+  <div class="p dark">
+    <span class="chip">Hasil uji laboratorium</span>
+    <h2>Diuji di rig<br><span class="grad">1.000 liter.</span></h2>
+    <div class="kpi">
+      <div><b>205 W</b><span>daya maks / modul (H 5 m, Q 8 L/s)</span></div><div><b>52,3%</b><span>efisiensi total</span></div>
+      <div><b>95,0%</b><span>akurasi Edge AI (n = 80)</span></div><div><b>98,2%</b><span>PDR LoRa hingga 3 km</span></div>
+      <div><b>1,4 s</b><span>latensi modul → dasbor</span></div><div><b>84,6%</b><span>skor penerimaan (TAM)</span></div>
+    </div>
+    <h3 style="margin-top:6mm">Tim</h3>
+    <p style="color:#A9C3D9">Ananda Akhtar Aryansyah Khasani · Maheswara Nala Wisadewa · Azra Daniswara Tyandaru · Muhammad Rifat Abdullah · Arham Zulfagar Probohudono · Farand Aricalvaro Yunus</p>
+    <p style="margin-top:3mm;font-weight:700">SMA Negeri 1 Surakarta · 2026</p>
+    <div class="foot" style="color:#6C88A3">Angka dari paper ROEVER (uji laboratorium, Agustus–Oktober 2026). Aset 3D pendukung: Sketchfab CC-BY.</div>
+  </div>
+  <div class="p dark" style="display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:3mm"><img src="../web/assets/img/logo.svg" style="width:11mm"><b style="font:700 13pt 'Clash Display';letter-spacing:.14em">ROEVER</b></div>
+    <img src="../web/assets/img/roever_hero.webp" style="width:86mm;margin:8mm auto 2mm;filter:drop-shadow(0 6mm 10mm rgba(0,0,0,.5))">
+    <span class="chip" style="align-self:flex-start">PLTMH · Edge AI · LoRa</span>
+    <h1 style="font-size:30pt;line-height:.95">Arus sungai<br>jadi listrik.<br><span class="grad">Dijaga oleh AI.</span></h1>
+    <p style="margin-top:4mm;color:#A9C3D9">Pembangkit mikrohidro modular berkonfigurasi vertikal dari material daur ulang, dengan perawatan prediktif yang tetap bekerja tanpa internet.</p>
+  </div>
+</div>
+
+<!-- SISI DALAM: [solusi | cara kerja | dasbor & ekonomi] -->
+<div class="sheet">
+  <div class="p light">
+    <span class="chip">Solusi</span>
+    <h2>Modular, vertikal,<br><span class="grad">daur ulang.</span></h2>
+    <img src="../figures/out/d6.png" style="margin:3mm 0;border-radius:3mm;border:1px solid var(--line)">
+    <ul><li><b>Turbin Francis vertikal</b>: tapak ringkas, dikopel langsung ke generator magnet permanen.</li>
+      <li><b>±60% massa daur ulang</b>: drum baja, PVC sisa, besi siku bekas → biaya −35%.</li>
+      <li><b>Modular</b>: modul dipasang paralel; satu modul dilepas ±18 menit tanpa mematikan yang lain.</li></ul>
+  </div>
+  <div class="p light" style="background:#EEF6FB">
+    <span class="chip">Cara kerja AIoT</span>
+    <h2>Keputusan<br><span class="grad">di lokasi.</span></h2>
+    <div style="margin-top:5mm">
+      <div class="step"><i>1</i><div><b>6 sensor, 1 Hz</b><p>Debit, tekanan, putaran (Hall), getaran (MPU6050), suhu (DS18B20), listrik (PZEM-004T).</p></div></div>
+      <div class="step"><i>2</i><div><b>Edge AI di ESP32</b><p>Fitur jendela 10 s → jaringan saraf kecil (TinyML) → 4 kondisi dalam 12 ms.</p></div></div>
+      <div class="step"><i>3</i><div><b>Relai proteksi</b><p>Gangguan berat (lonjakan arus, sumbatan parah) → beban diputus otomatis.</p></div></div>
+      <div class="step"><i>4</i><div><b>LoRa 920–923 MHz</b><p>Status dikirim ke gateway; saat tautan putus, data disimpan lalu dikirim ulang.</p></div></div>
+      <div class="step"><i>5</i><div><b>Dasbor web</b><p>Admin, operator, dan Mode Warga yang disederhanakan; log ke Google Spreadsheet.</p></div></div>
+    </div>
+    <div class="card" style="margin-top:2mm"><img src="../figures/out/c07_confusion_matrix.png" style="width:60%;margin:auto"></div>
+  </div>
+  <div class="p dark">
+    <span class="chip">Dasbor & ekonomi</span>
+    <h2>Satu layar<br><span class="grad">untuk satu desa.</span></h2>
+    <img src="../figures/shots/11_app_overview.png" style="margin:4mm 0 2mm;border-radius:3mm;border:1px solid rgba(120,200,255,.25)">
+    <img src="../figures/shots/12_app_module.png" style="margin:0 0 3mm;border-radius:3mm;border:1px solid rgba(120,200,255,.25)">
+    <div class="kpi">
+      <div><b>Rp6,5 jt</b><span>komponen / modul</span></div><div><b>Rp800</b><span>per kWh (10 th, CF 80%)</span></div>
+      <div><b>4,9 kWh</b><span>per hari per modul</span></div><div><b>20 lampu</b><span>LED 10 W × 12 jam</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

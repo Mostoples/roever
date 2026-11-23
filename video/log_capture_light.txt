@@ -1,0 +1,10 @@
+landing_hero 60
+landing_scroll 160
+login 45
+app_overview 90
+app_module 150
+app_ai 50
+app_lora 100
+app_maint 60
+app_plan 60
+app_warga 50

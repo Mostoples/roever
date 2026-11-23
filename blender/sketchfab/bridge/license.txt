@@ -1,0 +1,11 @@
+Model Information:
+* title:	Bridge_wooden(low-Poly)
+* source:	https://sketchfab.com/3d-models/bridge-woodenlow-poly-d9bfef8e297146f5a428a45fb246077a
+* author:	Arigura (https://sketchfab.com/arigura)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Bridge_wooden(low-Poly)" (https://sketchfab.com/3d-models/bridge-woodenlow-poly-d9bfef8e297146f5a428a45fb246077a) by Arigura (https://sketchfab.com/arigura) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dasbor — ROEVER</title>
+<meta name="theme-color" content="#030810">
+<link rel="icon" href="assets/img/logo.svg">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="index.html" title="Beranda"><img src="assets/img/logo.svg" alt=""><b>ROEVER</b></a>
+  <nav id="nav">
+    <a href="#overview" data-v="overview"><span><img class="nav3d" src="assets/img/icons/dashboard.webp" alt=""></span><em>Ringkasan</em></a>
+    <a href="#module" data-v="module" data-role="admin operator"><span><img class="nav3d" src="assets/img/icons/pod.webp" alt=""></span><em>Modul & Twin</em></a>
+    <a href="#ai" data-v="ai" data-role="admin operator"><span><img class="nav3d" src="assets/img/icons/chip.webp" alt=""></span><em>Edge AI</em></a>
+    <a href="#lora" data-v="lora" data-role="admin operator"><span><img class="nav3d" src="assets/img/icons/antenna.webp" alt=""></span><em>Jaringan LoRa</em></a>
+    <a href="#maint" data-v="maint" data-role="admin operator"><span><img class="nav3d" src="assets/img/icons/gear.webp" alt=""></span><em>Perawatan</em></a>
+    <a href="#plan" data-v="plan"><span><img class="nav3d" src="assets/img/icons/pin.webp" alt=""></span><em>Perencana Lokasi</em></a>
+    <a href="#history" data-v="history" data-role="admin operator"><span><img class="nav3d" src="assets/img/icons/chart.webp" alt=""></span><em>Riwayat & Ekspor</em></a>
+    <a href="#settings" data-v="settings" data-role="admin"><span><img class="nav3d" src="assets/img/icons/sliders.webp" alt=""></span><em>Pengaturan</em></a>
+  </nav>
+  <div class="side-foot">
+    <div class="sim-badge"><i></i>MODE SIMULASI<br><small>digital twin · dikalibrasi ke data uji</small></div>
+  </div>
+</aside>
+
+<main>
+  <header class="top">
+    <div>
+      <h1 id="vtitle">Ringkasan</h1>
+      <p class="sub mono" id="site">PLTMH Desa Sumber Arus (contoh) · 3 modul · gateway GW-01</p>
+    </div>
+    <div class="top-r">
+      <div class="pill mono" id="gw"><i class="dot ok"></i>Gateway online</div>
+      <div class="pill mono" id="clock">--:--:--</div>
+      <div class="speed" title="Kecepatan simulasi"><button data-sp="1" class="on">1×</button><button data-sp="5">5×</button><button data-sp="20">20×</button></div>
+      <button class="theme-btn" data-theme-toggle title="Mode terang/gelap"></button>
+      <div class="user" id="user"><i id="avatar">A</i><div><b id="uname">—</b><small id="urole">—</small></div>
+        <div class="menu"><button id="logout">Keluar</button></div></div>
+    </div>
+  </header>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- ================= RINGKASAN ================= -->
+  <section class="view" id="v-overview">
+    <div class="kpi-row">
+      <div class="kpi glass electric"><span>Daya total</span><b class="mono"><em id="kP">—</em><small>W</small></b><div class="spark"><canvas id="sP"></canvas></div></div>
+      <div class="kpi glass electric"><span>Energi hari ini</span><b class="mono"><em id="kE">—</em><small>kWh</small></b><p id="kE2" class="mono">—</p></div>
+      <div class="kpi glass electric"><span>Modul aktif</span><b class="mono"><em id="kM">—</em><small>/3</small></b><p id="kM2" class="mono">—</p></div>
+      <div class="kpi glass electric"><span>Status Edge AI</span><b class="mono" id="kA">—</b><p id="kA2" class="mono">—</p></div>
+    </div>
+    <div class="ov-grid">
+      <div class="panel glass map-panel">
+        <div class="ph"><h3>Peta energi desa</h3><span class="mono muted">air → turbin → listrik → rumah</span></div>
+        <svg id="map" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="riv" x1="0" x2="1"><stop offset="0" stop-color="#0B5C84"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M-10 70 C 150 40, 260 120, 400 90 S 650 40, 810 80" stroke="url(#riv)" stroke-width="34" fill="none" opacity=".35"/>
+          <path class="water-flow" d="M-10 70 C 150 40, 260 120, 400 90 S 650 40, 810 80" stroke="#22D3EE" stroke-width="2" fill="none"/>
+          <path class="water-flow slow" d="M-10 78 C 150 48, 260 128, 400 98 S 650 48, 810 88" stroke="#5EEAD4" stroke-width="1.2" fill="none" opacity=".6"/>
+          <path class="penstock" d="M120 50 C 180 110, 220 150, 250 170 L 520 170" style="stroke:var(--ink-2)" stroke-width="5" fill="none" opacity=".5"/>
+          <path class="water-flow" d="M120 50 C 180 110, 220 150, 250 170 L 520 170" stroke="#22D3EE" stroke-width="2" fill="none"/>
+          <g id="map-mods"></g>
+          <g id="map-cables"></g>
+          <g id="map-houses"></g>
+          <g transform="translate(680 190)"><rect x="-26" y="-20" width="52" height="40" rx="8" style="fill:var(--panel-solid)" stroke="#22D3EE"/><text y="5" text-anchor="middle" class="svg-t">GW-01</text>
+            <circle class="radio" r="30" fill="none" stroke="#22D3EE"/><circle class="radio d2" r="30" fill="none" stroke="#22D3EE"/></g>
+          <text x="20" y="390" class="svg-s">Skema ilustratif · bukan skala</text>
+        </svg>
+      </div>
+      <div class="panel glass">
+        <div class="ph"><h3>Daya per modul</h3><span class="mono muted">120 detik terakhir</span></div>
+        <canvas id="cPow" class="chart"></canvas>
+        <div class="legend" id="legPow"></div>
+      </div>
+    </div>
+    <div class="mod-cards" id="modCards"></div>
+  </section>
+
+  <!-- ================= WARGA (sederhana) ================= -->
+  <section class="view" id="v-warga">
+    <div class="warga glass">
+      <div class="w-status" id="wStatus"><span class="w-ico">✓</span><div><h2 id="wTitle">Listrik desa aman</h2><p id="wDesc">Semua pembangkit bekerja normal.</p></div></div>
+      <div class="w-grid">
+        <div><span>Listrik yang dihasilkan hari ini</span><b class="mono" id="wE">—</b><p id="wLamp">—</p></div>
+        <div><span>Daya sekarang</span><b class="mono" id="wP">—</b><p>cukup untuk <em id="wLampNow">—</em> lampu LED menyala bersamaan</p></div>
+      </div>
+      <div class="w-mods" id="wMods"></div>
+      <div class="w-tips"><h4>Tips hemat & aman</h4><ul><li>Nyalakan alat berdaya besar (pompa, setrika) bergantian, jangan bersamaan.</li><li>Jika lampu berkedip, laporkan ke operator. Sistem juga sudah mengirim peringatan otomatis.</li><li>Jangan membuang sampah ke saluran air karena bisa menyumbat turbin.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= MODUL & TWIN ================= -->
+  <section class="view" id="v-module">
+    <div class="mod-tabs" id="modTabs"></div>
+    <div class="mod-grid">
+      <div class="panel glass twin-panel">
+        <div id="twin" class="twin"></div>
+        <div class="twin-ctl">
+          <label class="mono">EXPLODE<input type="range" id="explode" min="0" max="1" step=".01" value="0"></label>
+          <div class="faults">
+            <span class="mono">INJEKSI GANGGUAN</span>
+            <button data-f="clog">Sumbatan sampah</button><button data-f="uv">Under-voltage</button><button data-f="surge">Lonjakan arus</button>
+            <button data-f="clear" class="ok">Pulihkan</button>
+          </div>
+        </div>
+        <div class="relay mono" id="relay">RELAI: TERHUBUNG</div>
+      </div>
+      <div class="gauges" id="gauges"></div>
+    </div>
+    <div class="two">
+      <div class="panel glass"><div class="ph"><h3>Tegangan & frekuensi</h3><span class="mono muted">pita aman 209–231 V · 49–51 Hz</span></div><canvas id="cVF" class="chart"></canvas></div>
+      <div class="panel glass"><div class="ph"><h3>Getaran & suhu generator</h3><span class="mono muted">MPU6050 · DS18B20</span></div><canvas id="cVT" class="chart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ================= EDGE AI ================= -->
+  <section class="view" id="v-ai">
+    <div class="two">
+      <div class="panel glass">
+        <div class="ph"><h3>Inferensi langsung · <span id="aiMod">ROEVER-01</span></h3><span class="mono muted" id="aiMs">— ms</span></div>
+        <div class="probs" id="probs"></div>
+        <div class="feat mono" id="feat"></div>
+        <p class="hint">Jaringan saraf kecil terkuantisasi di ESP32. Input berupa fitur jendela 10 detik (rata-rata, simpangan baku, nilai puncak), output 4 kelas. Di sini perilakunya disimulasikan.</p>
+      </div>
+      <div class="panel glass">
+        <div class="ph"><h3>Hasil uji injeksi gangguan</h3><span class="mono muted">40 gangguan + 40 normal · paper §4.2</span></div>
+        <div class="cm">
+          <div></div><div class="mono h">Prediksi: Normal</div><div class="mono h">Prediksi: Gangguan</div>
+          <div class="mono h v">Aktual: Normal</div><div class="c good">38</div><div class="c bad">2<small>alarm palsu saat start-up</small></div>
+          <div class="mono h v">Aktual: Gangguan</div><div class="c bad">2</div><div class="c good">38</div>
+        </div>
+        <div class="kv mono"><span>Akurasi</span><b>95,0%</b><span>Inferensi</span><b>12 ms / jendela</b><span>Mitigasi</span><b>jeda tunggu start-up</b></div>
+        <label class="grace mono">Jeda tunggu start-up <b id="graceV">8 s</b><input type="range" id="grace" min="0" max="20" value="8"></label>
+      </div>
+    </div>
+    <div class="panel glass"><div class="ph"><h3>Linimasa peringatan</h3><span class="mono muted">semua modul</span></div><div class="timeline" id="timeline"><p class="empty">Belum ada peringatan. Coba injeksi gangguan di menu Modul & Twin.</p></div></div>
+  </section>
+
+  <!-- ================= LORA ================= -->
+  <section class="view" id="v-lora">
+    <div class="two wide-left">
+      <div class="panel glass"><div class="ph"><h3>Topologi LoRa 920–923 MHz</h3><span class="mono muted">cincin = 0,5 km</span></div><canvas id="cLora" class="chart tall"></canvas></div>
+      <div class="panel glass">
+        <div class="ph"><h3>Tautan per modul</h3></div>
+        <div id="links"></div>
+        <div class="kv mono"><span>PDR uji (≤3 km)</span><b>98,2%</b><span>Latensi rata-rata</span><b>1,4 s</b><span>Penyimpanan offline</span><b>store-and-forward</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PERAWATAN ================= -->
+  <section class="view" id="v-maint">
+    <div class="maint" id="maint"></div>
+    <div class="panel glass"><div class="ph"><h3>Checklist commissioning & perawatan</h3><span class="mono muted">paper §3.5</span></div>
+      <div class="checks" id="checks"></div></div>
+  </section>
+
+  <!-- ================= PERENCANA ================= -->
+  <section class="view" id="v-plan">
+    <div class="two wide-right">
+      <div class="panel glass plan-form">
+        <div class="ph"><h3>Survei lokasi</h3></div>
+        <label>Head kotor (m)<input type="number" id="pHg" value="6" step=".1" min="1" max="20"></label>
+        <label>Kerugian saluran pembawa (%)<input type="number" id="pLoss" value="15" step="1" min="0" max="60"></label>
+        <label>Debit sungai musim kemarau (L/s)<input type="number" id="pQd" value="22" step="1" min="1"></label>
+        <label>Debit sungai musim hujan (L/s)<input type="number" id="pQw" value="45" step="1" min="1"></label>
+        <label>Rumah tangga<input type="number" id="pHouse" value="20" step="1" min="1"></label>
+        <label>Lampu LED 10 W per rumah<input type="number" id="pLamp" value="3" step="1" min="0"></label>
+        <label>Jam nyala per hari<input type="number" id="pHours" value="12" step="1" min="1" max="24"></label>
+        <label>Beban lain per rumah (Wh/hari)<input type="number" id="pOther" value="60" step="10" min="0"></label>
+      </div>
+      <div class="panel glass">
+        <div class="ph"><h3>Rekomendasi</h3><span class="mono muted" id="pNote">—</span></div>
+        <div class="kpis3" id="pOut"></div>
+        <canvas id="cPlan" class="chart"></canvas>
+        <p class="hint">Asumsi: debit per modul dibatasi 8 L/s (titik desain) dan maksimal 70% debit sungai boleh dialihkan. Pola debit bulanan diinterpolasi kosinus antara musim hujan dan kemarau, jadi verifikasi dengan data lapangan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RIWAYAT ================= -->
+  <section class="view" id="v-history">
+    <div class="panel glass">
+      <div class="ph"><h3>Log telemetri & kejadian</h3>
+        <div class="row-btn"><button class="btn ghost sm" id="sync">Sinkron ke Spreadsheet</button><button class="btn sm" id="csv">Ekspor CSV</button></div></div>
+      <div class="table-wrap"><table id="log"><thead><tr><th>Waktu</th><th>Modul</th><th>P (W)</th><th>V</th><th>I (A)</th><th>f (Hz)</th><th>rpm</th><th>T (°C)</th><th>Kelas AI</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint mono" id="syncInfo">Baris tersinkron: 0</p>
+    </div>
+  </section>
+
+  <!-- ================= PENGATURAN ================= -->
+  <section class="view" id="v-settings">
+    <div class="two">
+      <div class="panel glass">
+        <div class="ph"><h3>Ambang batas proteksi</h3><span class="mono muted">dicatat saat commissioning</span></div>
+        <div class="th" id="thr"></div>
+      </div>
+      <div class="panel glass">
+        <div class="ph"><h3>Pengguna</h3><span class="mono muted">admin saja</span></div>
+        <div id="users"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/MaskPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="assets/roever-glb.js"></script>
+<script src="js/zap.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sim.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/twin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
